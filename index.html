@@ -105,11 +105,6 @@ main{padding-bottom:88px}footer{padding-bottom:88px}
 .stay .leg-title{color:#633f22}
 .leg-from,.leg-note{display:block;color:#58534d;font-weight:400;font-size:15px;line-height:1.55}
 .leg-note{margin-top:5px}
-.flow .move>a{grid-column:2;justify-self:start}
-@media(min-width:640px){
- .flow>li.move{grid-template-columns:var(--clock) minmax(0,1fr) auto}
- .flow .move>a{grid-column:3;grid-row:1;align-self:center}
-}
 @media(max-width:480px){
  .flow{--clock:90px}
  .flow>li:is(.stop,.move,.stay){padding:12px 5px;column-gap:9px}
@@ -119,12 +114,35 @@ main{padding-bottom:88px}footer{padding-bottom:88px}
 
 .leg-option,.leg-next{color:#824706;font-size:14px;font-weight:600}
 .leg-next{display:block;margin-top:6px}
-@media(max-width:639px){
- .flow>li.move:has(>a){grid-template-rows:auto 1fr}
- .flow .move>a{grid-column:1;grid-row:2;align-self:start;font-size:15px}
- .flow .move .leg-body{grid-column:2;grid-row:1/3}
+/* Visits anchor the day. Transfers read as a route between them. */
+.flow>li.move{
+  position:relative;grid-template-columns:minmax(0,1fr) auto;gap:0 5px;
+  padding:6px 6px 9px 16px;background:#f4f8f6;color:#435b54;
 }
-
+.flow>.move::before{
+  content:"";position:absolute;top:0;bottom:0;left:5px;border-left:2px dashed #85a49a;
+}
+.move .leg-time{display:flex;align-items:center;flex-wrap:wrap;gap:1px 9px;min-height:30px;line-height:1.5;color:#38564d}
+.move .leg-time::before{content:"移動";font-size:13px;font-weight:700;letter-spacing:.05em;color:#285e51}
+.move .leg-time b{color:#244e44;font-size:16px}
+.move .leg-time span{white-space:nowrap;font-size:15px}
+.move .leg-body{grid-column:1/-1;grid-row:2;min-width:0}
+.move .leg-title,.move .leg-from,.move .leg-note{display:inline;font-size:15px;line-height:1.6;font-weight:400;text-wrap:wrap;color:#405952}
+.move .leg-note{display:block;margin-top:2px;color:#504b44}
+.move:is([data-mode=train],[data-mode=plane]) .leg-title{font-weight:600;color:#233e35}
+.flow .move>a{grid-column:2;grid-row:1;align-self:center;font-size:15px;background:transparent;padding:0 3px;text-decoration:underline;text-underline-offset:3px;min-height:44px;margin:-5px 0;white-space:nowrap}
+.flow .stop[data-ref] .when::after{display:block;margin-top:4px;font-weight:600;font-size:14px;letter-spacing:.05em}
+.flow .stop[data-ref^="sights-"] .when::after{content:"● 観光";color:#225989}
+.flow .stop[data-ref^="meals-"] .when::after{content:"● 食事";color:#914708}
+@media(min-width:880px){
+ .flow>li.move{grid-template-columns: minmax(270px,33%) minmax(0,1fr) auto;gap:0 12px;align-items:center;padding-block:9px}
+ .move .leg-body{grid-column:2;grid-row:1}
+ .flow .move>a{grid-column:3}
+}
+@media(max-width:370px){
+ .move .leg-time{column-gap:5px}
+ .move .leg-time span{font-size:14px}
+}
 .leg-title{ text-wrap:balance }
 
 .bcn{--ink:#17594f;--gap:1rem;margin:2rem 0;padding:1rem 0;border-block:3px double var(--red);line-height:1.8;line-break:strict}
